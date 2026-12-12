@@ -19,6 +19,10 @@
 #include <fcntl.h>
 #include <unistd.h>
 #endif
+/* newlib (Nintendo Switch, devkitA64) defines ssize_t but not SSIZE_MAX. */
+#if !defined(_WIN32) && !defined(SSIZE_MAX)
+#define SSIZE_MAX ((ssize_t)(SIZE_MAX >> 1))
+#endif
 
 enum { ATOMIC_REPLACE, ATOMIC_CREATE, NATIVE_EXCLUSIVE_CREATE };
 struct RecompAtomicFile {
